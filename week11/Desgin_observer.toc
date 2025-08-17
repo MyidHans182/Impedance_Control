@@ -1,0 +1,16 @@
+\babel@toc {english}{}\relax 
+\contentsline {section}{\numberline {0.1}Work Done}{2}{section.0.1}%
+\contentsline {section}{\numberline {0.2}Future Plan}{2}{section.0.2}%
+\contentsline {section}{\numberline {0.3}Description}{2}{section.0.3}%
+\contentsline {subsection}{\numberline {0.3.1}Dynamics of 2 DOF Manipulators}{2}{subsection.0.3.1}%
+\contentsline {subsection}{\numberline {0.3.2}Design PD, SMC, TSMC controller}{3}{subsection.0.3.2}%
+\contentsline {subsection}{\numberline {0.3.3}Design PD, SMC, TSMC controller}{3}{subsection.0.3.3}%
+\contentsline {subsection}{\numberline {0.3.4}PD controller}{3}{subsection.0.3.4}%
+\contentsline {subsection}{\numberline {0.3.5}Sliding Mode Control (SMC)}{4}{subsection.0.3.5}%
+\contentsline {subsection}{\numberline {0.3.6}Terminal Sliding Mode Control (TSMC)}{5}{subsection.0.3.6}%
+\contentsline {subsection}{\numberline {0.3.7}System dynamics estimation using RBFNN}{6}{subsection.0.3.7}%
+\contentsline {subsection}{\numberline {0.3.8}RBFNN}{6}{subsection.0.3.8}%
+\contentsline {section}{\numberline {0.4}Simulation}{7}{section.0.4}%
+\contentsline {subsection}{\numberline {0.4.1}Simulation setup}{7}{subsection.0.4.1}%
+\contentsline {subsection}{\numberline {0.4.2}Case Study}{7}{subsection.0.4.2}%
+\contentsline {section}{\numberline {0.5}Things I Need Help with and my Plan to Resolve}{7}{section.0.5}%

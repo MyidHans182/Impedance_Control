@@ -1,0 +1,317 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LaTeX Template: Project Titlepage Modified (v 0.1) by rcx
+%
+% Original Source: http://www.howtotex.com
+% Date: February 2014
+% 
+% This is a title page template which be used for articles & reports.
+% 
+% This is the modified version of the original Latex template from
+% aforementioned website.
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[12pt]{report}
+\usepackage[a4paper]{geometry}
+\usepackage[myheadings]{fullpage}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{graphicx, wrapfig, subcaption, setspace, booktabs}
+\usepackage[T1]{fontenc}
+\usepackage[font=small, labelfont=bf]{caption}
+\usepackage{fourier}
+\usepackage[protrusion=true, expansion=true]{microtype}
+\usepackage[english]{babel}
+\usepackage{sectsty}
+\usepackage{url, lipsum}
+% \usepackage{tgbonum}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{amsmath, amssymb, bm}
+
+\newcommand{\HRule}[1]{\rule{\linewidth}{#1}}
+\onehalfspacing{}
+\setcounter{tocdepth}{5}
+\setcounter{secnumdepth}{5}
+
+
+
+%-------------------------------------------------------------------------------
+% HEADER & FOOTER
+%-------------------------------------------------------------------------------
+%\pagestyle{fancy}
+%\fancyhf{}
+%\setlength\headheight{15pt}
+%\fancyhead[L]{Student ID: 1034511}
+%\fancyhead[R]{Anglia Ruskin University}
+%\fancyfoot[R]{Page \thepage\ of \pageref{LastPage}}
+%-------------------------------------------------------------------------------
+% TITLE PAGE
+%-------------------------------------------------------------------------------
+
+\begin{document}
+\title{ \normalsize \textsc{}
+\\ [2.0cm]
+\HRule{0.5pt} \\
+\LARGE \textbf{\uppercase{Weekly Report}}
+\HRule{2pt} \\ [0.5cm]
+\normalsize \today \vspace*{5\baselineskip}
+}
+
+\date{}
+
+\author{
+	Nguyen Minh Hoang \\
+	University Of Ulsan \\
+	Department of Mechanical and Automotive
+}
+
+\maketitle
+\tableofcontents
+\newpage
+
+%-------------------------------------------------------------------------------
+% Section title formatting
+\sectionfont{\scshape}
+%-------------------------------------------------------------------------------
+
+%-------------------------------------------------------------------------------
+% BODY
+%-------------------------------------------------------------------------------
+
+\chapter{Work Done}
+
+\begin{center}
+	\begin{tabular}{|p{1.2cm}|p{4.5cm}|p{2.5cm}|p{2.5cm}|}
+		\hline
+		No. & Title                                                           & Responded by & Status \\
+		\hline
+		1   & Dynamics of 2 DOF Manipulators                                  & Hoang        & 100    \\
+		\hline
+		2   & Design PD, SMC, TSMC controller                                 & Hoang        & 100    \\
+		\hline
+		3   & Simulation with desired signal                                  & Hoang        & 100    \\
+		\hline
+		4   & Simulation with desired signal interaction with the environment & Hoang        & 100    \\
+		\hline
+	\end{tabular}
+\end{center}
+\chapter{Future Plan}
+\begin{center}
+	\begin{tabular}{|p{2.2cm}|p{5.5cm}|p{2.2cm}|p{2.2cm}|}
+		\hline
+		No. & Title                                                           & Responded by & Status \\
+		\hline
+		1   & Dynamics of 2 DOF Manipulators                                  & Hoang        & 100    \\
+		\hline
+		2   & Design PD, SMC, TSMC controller                                 & Hoang        & 100    \\
+		\hline
+		3   & Simulation with desired signal                                  & Hoang        & 100    \\
+		\hline
+		4   & Simulation with desired signal interaction with the environment & Hoang        & 100    \\
+		\hline
+	\end{tabular}
+\end{center}
+\chapter{Description}
+\section{Dynamics of 2 DOF Manipulators}
+The dynamics equation of the 2-DOF manipulator is given by:
+\begin{equation}
+	\mathbf{s} = \dot{\mathbf{e}} + \lambda \mathbf{e}_s = \dot{\mathbf{e}} + \lambda \mathbf{e} \tag{0.1}
+\end{equation}
+Where $\mathbf{q}, \dot{\mathbf{q}}, \ddot{\mathbf{q}} \in \mathbb{R}^2$ are the angle, angular velocity and angular acceleration vector of each joint.
+$\mathbf{M}(\mathbf{q}) \in \mathbb{R}^{2 \times 2}$ is the symmetric and positive definite matrix of nominal inertial.
+$\mathbf{C}(\mathbf{q}, \dot{\mathbf{q}}) \in \mathbb{R}^{2 \times 2}$ is the Coriolis/centripetal matrix.
+$\mathbf{g}(\mathbf{q}) \in \mathbb{R}^{2 \times 1}$ is the gravitational torque.
+$\bm{f}_r$ are friction effects applied to the manipulator.
+
+\textbf{Remark 1:}
+\begin{equation}
+	\mathbf{z}^T \left( \dot{\mathbf{M}}(\mathbf{q}) - 2\mathbf{C}(\mathbf{q}, \dot{\mathbf{q}}) \right) \mathbf{z} = 0 \tag{0.2}
+\end{equation}
+where $\mathbf{z} \in \mathbb{R}^2$ is a positive matrix.
+
+\textbf{Remark 2:}
+\[
+	m_l \|\mathbf{x}\|^2 \leq \mathbf{x}^T \mathbf{M}(\mathbf{q}) \mathbf{x} \leq m^u \|\mathbf{x}\|^2,
+\]
+in which $m_l, m^u$ are lower and upper bound positive constants, respectively.
+In practical enginneering, the $\mathbf{M}(\mathbf{q}), \mathbf{C}(\mathbf{q},
+	\dot{\mathbf{q}})$ and $\mathbf{g}(\mathbf{q})$ are often unknown, which can be
+expressed as:
+\begin{equation}
+	\begin{aligned}
+		\mathbf{M}(\mathbf{q})                   & = \mathbf{M}_0 + \Delta \mathbf{M}(\mathbf{q}),                   \\
+		\mathbf{C}(\mathbf{q}, \dot{\mathbf{q}}) & = \mathbf{C}_0 + \Delta \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}}), \\
+		\mathbf{g}(\mathbf{q})                   & = \mathbf{g}_0 + \Delta \mathbf{g}(\mathbf{q})
+	\end{aligned}
+\end{equation}
+where $\mathbf{M}_0, \mathbf{C}_0, \mathbf{g}_0$ are nominal values and $\Delta \mathbf{M}(\mathbf{q}), \Delta \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}}), \Delta \mathbf{g}(\mathbf{q})$ are modelling error.
+
+\textbf{Remark 2 [2]:}
+The inertia matrix $\mathbf{M}(\mathbf{q}) \in \mathbb{R}^{2 \times 2}$ is bounded by
+\[
+	m_l \|\mathbf{x}\|^2 \leq \mathbf{x}^T \mathbf{M}(\mathbf{q}) \mathbf{x} \leq m^u \|\mathbf{x}\|^2,
+\]
+in which $m_l, m^u$ are lower and upper bound positive constants, respectively.
+\subsection{PD controller}
+The PD controller is designed as follows: Step 1: Set the error between the
+desired and actual joint angles:
+\begin{equation}
+	\mathbf{e} = \mathbf{q}_d - \mathbf{q} \tag{0.4}
+\end{equation}
+where $\mathbf{q}_d \in \mathbb{R}^2$ is the desired joint angle vector and $\mathbf{q} \in \mathbb{R}^2$ is the actual joint angle vector.
+Step 2: The derivative of the error (0.4) is given by:
+\begin{equation}
+	\dot{\mathbf{e}} = \dot{\mathbf{q}_d} - \dot{\mathbf{q}}  \tag{0.5}
+\end{equation}
+Step 3: The control input is given by:
+\begin{equation}
+	\bm{\tau} = \mathbf{K}_P(\dot{\mathbf{e}}) + \mathbf{K}_D({\mathbf{e}}) \tag{0.6}
+\end{equation}
+where $\mathbf{K}_P \in \mathbb{R}^{2 \times 2}$ and $\mathbf{K}_D \in \mathbb{R}^{2 \times 2}$ are the proportional and derivative gain matrices, respectively.
+\subsection{Sliding Mode Control (SMC)}
+\begin{enumerate}
+	\item The SMC is designed as follows:\\
+	      \textbf{Step 1:}  Set the error between the desired and actual joint angles:
+	      \begin{equation}
+		      \mathbf{e} = \mathbf{q} - \mathbf{q}_d \tag{0.7}
+	      \end{equation}
+	      \textbf{Step 2:} The derivative of the error (0.7) is given by:
+	      \begin{equation}
+		      \dot{\mathbf{e}} = \dot{\mathbf{q}} - \dot{\mathbf{q}_d}  \tag{0.8}
+	      \end{equation}
+	      \textbf{Step 3:} The sliding surface is defined as:
+	      \begin{equation}
+		      \mathbf{s} = \dot{\mathbf{e}} + \lambda \mathbf{e} \tag{0.9}
+	      \end{equation}
+	      where $\lambda  \in \mathbb{R}^{2 \times 2},\ \lambda > 0$ is a positive diagonal matrix.
+	      \textbf{Step 4:} Derivative of the sliding surface (0.9) is given by:
+	      \begin{equation}
+		      \dot{\mathbf{s}} = \ddot{\mathbf{e}} + \lambda \dot{\mathbf{e}} \tag{0.10}
+	      \end{equation}
+	      \textbf{Step 5:} The control input is given by:
+	      \begin{equation}
+		      \bm{\tau} = \mathbf{M}(\mathbf{q}) \left( \ddot{\mathbf{q}_d} + \lambda \dot{\mathbf{e}} + \mathbf{K}_P(\dot{\mathbf{e}}) + \mathbf{K}_D({\mathbf{e}}) + \Delta \mathbf{M}(\mathbf{q}) + \Delta \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}}) + \Delta \mathbf{g}(\mathbf{q}) + \bm{f}_r \right)  \tag{0.11}
+	      \end{equation}
+	      where $\bm{f}_r \in \mathbb{R}^{2 \times 1}$ is the friction effect applied to the manipulator.
+\end{enumerate}
+
+\subsection{Terminal Sliding Mode Control (TSMC)}
+\begin{enumerate}
+	\item The TSMC is designed as follows:\\
+	      \textbf{Step 1:} Set the error between the desired and actual joint angles:
+	      \begin{equation}
+		      \mathbf{e} = \mathbf{q} - \mathbf{q}_d \tag{0.12}
+	      \end{equation}
+	      \textbf{Step 2:} The derivative of the error (0.12) is given by:
+	      \begin{equation}
+		      \dot{\mathbf{e}} = \dot{\mathbf{q}} - \dot{\mathbf{q}_d}  \tag{0.13}
+	      \end{equation}
+	      \textbf{Step 3:} The sliding surface is defined as:
+	      \begin{equation}
+		      \mathbf{s} = \dot{\mathbf{e}} + \Lambda \mathbf{e}^{p/q}, \tag{0.14}
+	      \end{equation}
+	      where $\lambda  \in \mathbb{R}^{2 \times 2},\ \lambda > 0$ is a positive diagonal matrix.
+	      where \( p \) and \( q \) are positive odd numbers satisfying: \( 1 < \frac{p}{q} \) \\
+
+	      \textbf{Step 4:} Derivative of the sliding surface (0.14) is given by:
+	      \begin{align}
+		      \mathbf{e}^{p/q} & \triangleq |\mathbf{e}|^{p/q} \operatorname{sign}(\mathbf{e}) \notag                                                                           \\
+		                       & = \begin{pmatrix} |e_1|^{p/q} \operatorname{sign}(e_1) \\ \vdots \\ |e_n|^{p/q} \operatorname{sign}(e_n) \end{pmatrix} \in \mathbb{R}^n \notag
+	      \end{align}
+
+	      \begin{align}
+		      \frac{d}{dt} \left( \mathbf{e}^{p/q} \right)
+		       & = \begin{pmatrix}
+			           \frac{p}{q} |e_1|^{\frac{p}{q}-1} \operatorname{sign}(e_1) \dot{e}_1 \\
+			           \vdots                                                               \\
+			           \frac{p}{q} |e_n|^{\frac{p}{q}-1} \operatorname{sign}(e_n) \dot{e}_n
+		           \end{pmatrix} \in \mathbb{R}^n \tag{0.15}
+	      \end{align}
+
+	      \begin{align}
+		      \frac{d}{dt} \left( \mathbf{e}^{p/q} \right)
+		      = - \frac{p}{q} \Lambda \mathbf{e}^{2p/q - 1} \in \mathbb{R}^n
+	      \end{align}
+
+	      \textbf{The TSM is then determined as \( \mathbf{s} = 0 \), i.e.,}
+	      \begin{align}
+		      \mathbf{s} = \dot{\mathbf{e}} + \Lambda \mathbf{e}^{p/q} = 0
+		      \Rightarrow \dot{\mathbf{e}} = - \Lambda \mathbf{e}^{p/q}
+	      \end{align}
+
+	      \textbf{The finite time convergence is expressed by:}
+	      \begin{align}
+		      t = \int_{\mathbf{e}(0)}^{\mathbf{0}} \frac{d\mathbf{e}}{\Lambda \mathbf{e}^{p/q}}
+		      = \Lambda^{-1} \frac{|\mathbf{e}(0)|^{1 - p/q}}{1 - p/q}
+	      \end{align}
+	      \textbf{Step 5:} The control input is given by:
+	      \begin{equation}
+		      \boldsymbol{\tau} =
+		      \underbrace{
+			      \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}})\dot{\mathbf{q}}_s +
+			      \mathbf{G}(\mathbf{q}) +
+			      \mathbf{M}(\mathbf{q}) \ddot{\mathbf{q}}_s
+		      }_{\mathbf{u}_{eq}}
+		      \; + \;
+		      \underbrace{
+			      -\mathbf{K} \mathbf{s} - \boldsymbol{\eta} \, \operatorname{sign}(\mathbf{s})
+		      }_{\mathbf{u}_{robust}} \tag{0.15}
+	      \end{equation}
+	      where \( \mathbf{K} \in \mathbb{R}^2 \), \( \boldsymbol{\eta} \in \mathbb{R}^n \) are diagonal positive matrices.
+
+\end{enumerate}
+
+\subsection{System dynamics estimation using RBFNN}
+For a practical robotic system, the dynamics model is often unknown or uncertain.
+Hence, it is necessary to estimate the system dynamics using a neural network.
+In this work, the unknown dynamics of the robotic system is estimated using a Radial Basis Function Neural Network (RBFNN).
+Thus, the RBFNN is used to approximate the unknown dynamics of the robotic system.
+The algorithm of the RBFNN is as follows:
+	`'
+Step 1: Define the input and output of the RBFNN:
+\begin{equation}
+	\mathbf{x} = \begin{pmatrix} \mathbf{q} \\ \dot{\mathbf{q}} \end{pmatrix} \in \mathbb{R}^4, \quad
+	\mathbf{y} = \begin{pmatrix} \bm{\tau} \\ \mathbf{M}(\mathbf{q}) \\ \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}}) \\ \mathbf{g}(\mathbf{q}) \end{pmatrix} \in \mathbb{R}^{2n+2}
+\end{equation}
+
+
+\chapter{Simulation}
+\subsection{Simulation setup}
+\begin{center}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		Parameter          & Value  & Unit             & Description                     \\
+		$l_1$              & 0.5    & m                & Length of link 1                \\
+		\hline
+		$l_2$              & 0.4    & m                & Length of link 2                \\
+		\hline
+		$m_1$              & 1.5    & kg               & Mass of link 1                  \\
+		\hline
+		$m_2$              & 1.0    & kg               & Mass of link 2                  \\
+		\hline
+		$g$                & $9.81$ & $\mathrm{m/s^2}$ & Gravity                         \\
+		\hline
+		$\boldsymbol{F}_c$ & 0.4    & Nm               & Coefficient of Coulomb friction \\
+		\hline
+		$\boldsymbol{F}_v$ & 0.4    & Nm               & Coefficient of Viscous friction \\
+		\hline
+	\end{tabular}
+\end{center}
+\subsection{Case Study}
+
+\chapter{Things I Need Help with and my Plan to Resolve}
+
+%-------------------------------------------------------------------------------
+% REFERENCES
+%-------------------------------------------------------------------------------
+\section*{References}
+
+% Add your references here, for example:
+% \begin{thebibliography}{9}
+% \bibitem{ref1} Author, \emph{Title}, Journal, Year.
+% \bibitem{ref2} Author, \emph{Title}, Journal, Year.
+% \end{thebibliography}
+
+\end{document}
+

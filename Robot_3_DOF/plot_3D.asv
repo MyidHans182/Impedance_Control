@@ -1,0 +1,62 @@
+
+clc; close all;
+% Declare the Parameter
+l0=1;l1=1;l2=1;l3=1;l4=1;
+d1=1;d2=1;d3=1;d4=1;d5=1;d6=1;d7=1;d8=1;
+step=0.01;
+i=0;
+for the1 = -(3/4)*pi:step:(3/4)*pi
+    for the2 = 0:step:(17/36)*pi
+        for the3 = (-1/18)*pi:step:(19/36)*pi
+            i=i+1;
+            x(i)=cos(the1)*(l3*cos(the2 + the3) + l2*cos(the2));
+            y(i)=sin(the1)*(l3*cos(the2 + the3) + l2*cos(the2));
+            z(i)=l1+ l3*sin(the2 + the3) + l2*sin(the2);
+            
+        end
+    end
+end
+% WorkSpace of 3 DoF
+% subplot(2,2,1);
+% plot3(x(:),y(:),z(:),'+b','markersize',1);
+% grid on;
+% xlim([-4 4]);
+% ylim([-4 4]);
+% zlim([-4 4]);
+% title(" WorkSpace of 3 DOF ");
+% subplot(2,2,2);
+% %
+% plot(x(:),y(:),'+b','markersize',1);
+% grid on;
+% xlim([-4 4]);
+% ylim([-4 4]);
+% zlim([-4 4]);
+% title(" View XY of 3 DOF ");
+% %
+% subplot(2,2,3);
+% plot(x(:),z(:),'+b','markersize',1);
+% grid on;
+% xlim([-4 4]);
+% ylim([-4 4]);
+% zlim([-4 4]);
+% title(" View XZ of 3 DOF ");
+% 
+% subplot(2,2,4);
+% plot(y(:),z(:),'+b','markersize',1);
+% grid on;
+% xlim([-4 4]);
+% ylim([-4 4]);
+% zlim([-4 4]);
+% title(" View YZ of 3 DOF ");
+figure(2);
+plot3(x(:),y(:),z(:),'+b','markersize',1);
+grid on;
+hold on;
+plot3(0.2,0.2,0.2,'+r','markersize',1)
+xlim([-4 4]);
+ylim([-4 4]);
+zlim([-4 4]);
+
+
+
+
